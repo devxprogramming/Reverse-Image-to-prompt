@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image to Prompt Reverse Engineer</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.20.0"
+  }
+}
+</script>
+</head>
+<body>
+    <main id="app">
+        <header>
+            <h1>Image to Prompt Reverse Engineer</h1>
+            <p>Upload an image and generate the prompt to create it.</p>
+        </header>
+
+        <section class="prompt-form" aria-labelledby="form-heading">
+            <h2 id="form-heading" class="sr-only">Image Prompt Generation Form</h2>
+            
+            <div id="image-upload-area" class="image-upload-area" role="button" tabindex="0" aria-label="Upload an image">
+                <div id="upload-prompt-text">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="currentColor"><path d="M260-160q-91 0-155.5-63T40-377q0-78 47-139t123-78q25-92 100-149t170-57q117 0 198.5 81.5T820-560h20q66 0 113 47t47 113q0 45-22.5 82T910-250l-45-28q14-25 22.5-52t8.5-50q0-42-29-71t-71-29h-20q0-100-70-170T540-740q-88 0-154 59.5T304-528q-1-5-1-12t-1-17q-50 13-84 52.5T180-380q0 33 23.5 56.5T260-300h120v-120h80v120h80v80h-80v120h-80v-120H260v-80Z"/></svg>
+                    <p><strong>Drag & drop an image</strong> or click to upload</p>
+                    <span class="upload-hint">PNG, JPG, WEBP accepted</span>
+                </div>
+                <div id="image-preview-container" class="hidden">
+                    <img id="image-preview" src="#" alt="Image preview">
+                    <button id="remove-image-btn" aria-label="Remove image">
+                        <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg>
+                    </button>
+                </div>
+            </div>
+            <input type="file" id="file-input" class="sr-only" accept="image/png, image/jpeg, image/webp">
+
+            <div class="divider">OR</div>
+
+            <div class="input-group">
+                <label for="url-input">Enter Image URL</label>
+                <div class="url-input-container">
+                    <input type="url" id="url-input" placeholder="https://example.com/image.png">
+                    <button id="load-url-btn">Load</button>
+                </div>
+                <span class="url-disclaimer">Note: Some URLs may not work due to browser security. If it fails, please download and upload the image.</span>
+            </div>
+
+
+            <div class="input-group">
+                <label>Output Format</label>
+                <div class="format-toggle">
+                    <input type="radio" id="format-text" name="format" value="text" checked>
+                    <label for="format-text">Midjourney Prompt</label>
+                    <input type="radio" id="format-json" name="format" value="json">
+                    <label for="format-json">JSON</label>
+                </div>
+            </div>
+
+            <button id="generate-btn" aria-label="Generate Prompt">
+                <span class="btn-text">Generate Prompt</span>
+            </button>
+        </section>
+
+        <section class="output-container" aria-live="polite">
+            <div id="loader" class="loader hidden" role="status" aria-label="Loading prompt"></div>
+            <div id="error-message" class="error-message hidden"></div>
+            <div id="output-box" class="output-box hidden">
+                <button id="copy-btn" aria-label="Copy prompt to clipboard">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="M360-240q-22 0-38-16t-16-38v-526h60v526q0 4.75 2.625 7.375T380-280h350q4.75 0 7.375-2.625T440-290v-520h60v520q0 22-16 38t-38 38H360Zm160-120q-22 0-38-16t-16-38v-506q0-22 16-38t38-16h320q22 0 38 16t16 38v506q0 22-16 38t-38 16H520Zm0-60h320v-506H520v506Z"/></svg>
+                </button>
+                <pre id="prompt-output"></pre>
+            </div>
+        </section>
+    </main>
+    <script type="module" src="index.tsx"></script>
+</body>
+</html>
